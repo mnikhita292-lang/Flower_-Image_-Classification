@@ -92,13 +92,26 @@ if uploaded_file is not None:
             )
 
             if hasattr(model, "predict_proba"):
-                probabilities = model.predict_proba([features])[0]
-                confidence = np.max(probabilities) * 100
 
-                st.metric(
-                    "Model confidence",
-                    f"{confidence:.2f}%"
-                )
+    probabilities = model.predict_proba([features])[0]
+
+    st.subheader("Flower Prediction Analysis")
+
+    results = {
+        name.title(): float(probability) * 100
+        for name, probability in zip(
+            model.classes_, probabilities
+        )
+    }
+
+    st.bar_chart(results)
+
+    confidence = np.max(probabilities) * 100
+
+    st.metric(
+        "Prediction Confidence",
+        f"{confidence:.2f}%"
+    )
 
         st.divider()
         st.caption(
