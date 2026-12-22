@@ -38,8 +38,7 @@ flower_info = {
     "sunflower": "Sunflower is known for its large flower head and bright yellow petals.",
     "tulip": "Tulip is a spring flower with smooth, cup-shaped petals."
 }
-
-if uploaded_file is not None:
+(if uploaded_file is not None:
 
     image = Image.open(uploaded_file).convert("RGB")
 
